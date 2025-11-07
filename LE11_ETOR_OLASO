@@ -1,0 +1,43 @@
+#include <stdio.h>
+
+int main() {
+
+    FILE *fp;
+    char name[30];
+    char section[30];
+
+    fp = fopen("Complete_Name.txt", "w");
+    if (fp == NULL) {
+        printf("Error opening file for writing!\n");
+        return 1;
+    }
+
+
+    printf("Complete Name: ");
+    fgets(name, sizeof(name), stdin);
+
+    printf("Section: ");
+    fgets(section, sizeof(section), stdin);
+
+    fprintf(fp, "Name: %s", name);
+    fprintf(fp, "Section: %s", section);
+
+    fclose(fp);
+
+    fp = fopen("Complete_Name.txt", "r");
+    if (fp == NULL) {
+        printf("Error opening file for reading!\n");
+        return 1;
+    }
+
+   
+    char text[100];
+    printf("\nContents of the file:\n");
+    while (fgets(text, sizeof(text), fp) != NULL) {
+        printf("%s", text);
+    }
+
+    fclose(fp);
+
+    return 0;
+}
